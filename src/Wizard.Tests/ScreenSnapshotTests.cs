@@ -31,11 +31,7 @@ public class ScreenSnapshotTests
         // The output step regenerates once the version check answers; capture after that, not before.
         await page.WaitForFunctionAsync("() => !document.querySelector('[data-versions=pending]')");
         await Verify(page)
-            .PageScreenshotOptions(
-                new()
-                {
-                    FullPage = fullPage
-                });
+            .PageScreenshotOptions(fullPage: fullPage);
     }
 
     [Test]

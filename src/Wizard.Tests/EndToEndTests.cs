@@ -77,7 +77,7 @@ public class EndToEndTests
         await Assert.That(await next.IsDisabledAsync()).IsTrue();
 
         await page.ClickAsync(".plugin-card[data-id=OpenTelemetry] input");
-        await page.WaitForSelectorAsync(".interaction-notice[data-rule=activity-listener]", new() {State = WaitForSelectorState.Detached});
+        await page.WaitForSelectorAsync(".interaction-notice[data-rule=activity-listener]", state: WaitForSelectorState.Detached);
         await Assert.That(await next.IsDisabledAsync()).IsFalse();
     }
 

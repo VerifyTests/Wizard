@@ -118,15 +118,12 @@ public sealed class PublishedWizard : IAsyncDisposable
         context.RouteAsync(
             "https://api.nuget.org/**",
             _ => _.FulfillAsync(
-                new()
+                status: 200,
+                contentType: "application/json",
+                body: FakeNuGet.Json,
+                headers: new Dictionary<string, string>
                 {
-                    Status = 200,
-                    ContentType = "application/json",
-                    Body = FakeNuGet.Json,
-                    Headers = new Dictionary<string, string>
-                    {
-                        ["Access-Control-Allow-Origin"] = "*"
-                    }
+                    ["Access-Control-Allow-Origin"] = "*"
                 }));
 
     /// <summary>What every page believes "now" is, so dates the wizard derives are the same every run.</summary>
@@ -209,10 +206,7 @@ public sealed class PublishedWizard : IAsyncDisposable
         await page.GotoAsync(Url());
         await page.WaitForSelectorAsync(
             ".entry-cards",
-            new()
-            {
-                Timeout = 120_000
-            });
+            timeout: 120_000);
         await page.CloseAsync();
     }
 
