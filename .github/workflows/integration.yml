@@ -6,6 +6,10 @@ on:
   pull_request:
     paths:
       - 'src/Wizard.Core/**'
+      # refresh-versions.yml opens a pull request that changes only this file, and has already built every
+      # generated solution with the new versions. GitHub holds a run on a github-actions[bot] pull request
+      # until someone approves it, so leaving the file out keeps that run from being created at all.
+      - '!src/Wizard.Core/Versions/package-versions.json'
       - 'src/Wizard.Tests/Integration/**'
       - 'global.json'
   schedule:

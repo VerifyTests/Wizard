@@ -3,8 +3,9 @@ name: Refresh package versions
 # Moves every package in src/Wizard.Core/Versions/package-versions.json to its newest stable version
 # on nuget.org, then opens a pull request (plan 15.2). A pinned package stays where it is.
 #
-# A pull request opened with GITHUB_TOKEN does not trigger other workflows, so integration.yml would
-# never run for it. This workflow builds every generated solution against the new versions itself, and
+# A pull request opened with GITHUB_TOKEN starts another workflow only once someone with write access
+# approves the run, so integration.yml leaves out package-versions.json, the one file this pull request
+# changes. This workflow builds every generated solution against the new versions itself instead, and
 # puts the result in the pull request, so a bump that breaks a sample is visible before it is merged.
 # The test job runs on Windows, the only OS this repo's tests support.
 on:
