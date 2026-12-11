@@ -1409,7 +1409,8 @@
     Packages: [
       Verify.SqlServer,
       Microsoft.Data.SqlClient,
-      System.Security.Cryptography.Xml
+      System.Security.Cryptography.Xml,
+      Microsoft.Bcl.Cryptography
     ],
     PluginType: VerifySqlServer,
     DiscoveredByInitializePlugins: true,
