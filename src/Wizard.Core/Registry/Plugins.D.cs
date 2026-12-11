@@ -373,6 +373,10 @@ public static partial class Plugins
                 new("System.Security.Cryptography.Xml")
                 {
                     Comment = "lifts the System.Security.Cryptography.Pkcs that Microsoft.Data.SqlClient brings past GHSA-846f-f764-76mx and GHSA-2fmv-rv2c-59x7"
+                },
+                new("Microsoft.Bcl.Cryptography")
+                {
+                    Comment = "lifts the Microsoft.Bcl.Cryptography that Microsoft.Data.SqlClient brings past GHSA-jhxf-6qff-p2jg"
                 }
             ],
             PluginType = "VerifySqlServer",
