@@ -26,6 +26,7 @@ public static class DiffToolLinks
     static DiffToolLink rider = new("Rider", "https://www.jetbrains.com/rider/");
     static DiffToolLink vim = new("Vim", "https://www.vim.org/");
     static DiffToolLink neovim = new("Neovim", "https://neovim.io/");
+    static DiffToolLink diffoniq = new("Diffoniq", "https://diffoniq.com");
     static DiffToolLink diffEngineViewer = new("DiffEngineViewer", "https://github.com/VerifyTests/DiffEngine");
 
     public static IReadOnlyList<DiffToolLink> For(Os os) =>
@@ -50,6 +51,7 @@ public static class DiffToolLinks
                 rider,
                 vim,
                 neovim,
+                diffoniq,
                 diffEngineViewer
             ],
             Os.MacOS =>
