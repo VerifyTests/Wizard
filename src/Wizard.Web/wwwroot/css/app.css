@@ -74,6 +74,14 @@
     }
 }
 
+/* The loading screen (BlazorBoot's boot.css), in the palette above, so it follows dark mode too. */
+:root {
+    --blazor-boot-accent: var(--primary);
+    --blazor-boot-track: var(--border);
+    --blazor-boot-muted: var(--muted);
+    --blazor-boot-text: var(--text);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -127,29 +135,6 @@ textarea,
 button {
     font-family: inherit;
     text-rendering: inherit;
-}
-
-.loading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    color: var(--muted);
-}
-
-.spinner {
-    width: 48px;
-    height: 48px;
-    border: 4px solid var(--border);
-    border-top-color: var(--primary);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 1rem;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
 }
 
 #blazor-error-ui {
