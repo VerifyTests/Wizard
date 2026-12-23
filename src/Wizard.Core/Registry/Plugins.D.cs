@@ -1352,9 +1352,7 @@ public static partial class Plugins
                     Comment =
                     [
                         "The snapshot is Verify's relaxed json, one array entry per document in the stream, not",
-                        "yaml: it is the parsed structure that is being compared, not the file's formatting.",
-                        "Mapping keys come out in reverse order, so the snapshot lists msg before code and error",
-                        "before short. That is a defect in the converter, not something the document controls."
+                        "yaml: it is the parsed structure that is being compared, not the file's formatting."
                     ]
                 }
             ],
@@ -1417,10 +1415,8 @@ public static partial class Plugins
             Notes =
             [
                 "Verifying a `YamlStream` writes Verify's relaxed json, one entry per document, in a `.verified.txt`. It is not yaml.",
-                "Mapping keys are emitted in reverse order, so the snapshot's member order is not the document's (plan A14, retired by U12).",
                 "Scalars that parse as a date or a guid are scrubbed with no opt-in.",
-                "`YamlStream`, `YamlDocument`, `YamlMappingNode`, `YamlSequenceNode` and `YamlScalarNode` are all verifiable.",
-                "The package is at 0.1.0, so its api is less settled than its siblings."
+                "`YamlStream`, `YamlDocument`, `YamlMappingNode`, `YamlSequenceNode` and `YamlScalarNode` are all verifiable."
             ]
         },
         new()
