@@ -34,7 +34,7 @@ using OfficeIMO.PowerPoint;
 // only with Office. Add the fonts the documents use to VerifyOfficeIMO.Fonts so a build server
 // renders the same png.
 // Note: Open XML SDK documents are opt in, via VerifyOfficeIMO.RegisterOpenXml(), since
-// Verify.OpenXml converts the same types.
+// Verify.DocumentFormatOpenXml converts the same types.
 // Note: Targets net10.0 only.
 public class OfficeIMOTests
 {

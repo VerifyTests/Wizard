@@ -314,11 +314,11 @@ public static class ModuleInitializer
         VerifyNServiceBus.Initialize();
         // VerifyNServiceBus.AddSharedHeader("sharedKey", "sharedValue");
 
-        // Verify.OpenXml: the paper size used when a document states none. Left null it follows the
-        // machine's region, so a rendered page would differ between a US and a European agent.
+        // Verify.DocumentFormatOpenXml: the paper size used when a document states none. Left null it
+        // follows the machine's region, so a rendered page would differ between a US and a European agent.
         // False is A4, true is US Letter. It only matters once a render backend is referenced.
-        VerifyOpenXml.UseLetterPageSize = false;
-        // VerifyOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, "Fonts");
+        VerifyDocumentFormatOpenXml.UseLetterPageSize = false;
+        // VerifyDocumentFormatOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, "Fonts");
 
         // Verify.Playwright: an IPage, IElementHandle or ILocator is verified as its html and as a
         // screenshot png, so both the markup and what the page looks like are covered.

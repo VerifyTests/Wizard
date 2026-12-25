@@ -1,7 +1,7 @@
 public static partial class Plugins
 {
     /// <summary>
-    /// Verify.OpenXml depends on Morph, and Verify.Pandoc on Pandoc. Both of those ship a SponsorCheck
+    /// Verify.DocumentFormatOpenXml depends on Morph, and Verify.Pandoc on Pandoc. Both of those ship a SponsorCheck
     /// gate of their own under the Papyrine prefix, so the build fails with SC021 until that owner is
     /// declared too, whichever render backend is chosen (plan A8).
     /// </summary>
@@ -276,7 +276,7 @@ public static partial class Plugins
                 "Streams and files are matched by extension: docx, xlsx, pptx, vsdx, pdf, xps, odt, ods, odp, rtf, epub, eml, msg, mht, one, mpp, pub, djvu, pages, numbers, key, accdb and mdb.",
                 "Images are rendered by OfficeIMO, with no Office install needed. OpenDocument and RTF have no png.",
                 "A png is rendered with the installed fonts, and Office's default font Aptos is installed only with Office. Add the fonts the documents use to `VerifyOfficeIMO.Fonts` so a build server renders the same png.",
-                "Open XML SDK documents are opt in, via `VerifyOfficeIMO.RegisterOpenXml()`, since Verify.OpenXml converts the same types.",
+                "Open XML SDK documents are opt in, via `VerifyOfficeIMO.RegisterOpenXml()`, since Verify.DocumentFormatOpenXml converts the same types.",
                 "Targets net10.0 only."
             ]
         },
@@ -381,15 +381,15 @@ public static partial class Plugins
         new()
         {
             Id = "OpenXml",
-            DisplayName = "Verify.OpenXml",
-            RepoUrl = "https://github.com/VerifyTests/Verify.OpenXml",
+            DisplayName = "Verify.DocumentFormatOpenXml",
+            RepoUrl = "https://github.com/VerifyTests/Verify.DocumentFormatOpenXml",
             Description = "Verifies Word, Excel and PowerPoint files: text, a csv per sheet, properties, a deterministic copy and page renders.",
             Category = PluginCategory.Documents,
             Packages =
             [
-                new("Verify.OpenXml")
+                new("Verify.DocumentFormatOpenXml")
                 {
-                    // Verify.OpenXml depends on Morph whatever render backend is chosen, and Morph
+                    // Verify.DocumentFormatOpenXml depends on Morph whatever render backend is chosen, and Morph
                     // carries a SponsorCheck gate of its own (plan A8).
                     SponsorOwner = papyrine
                 },
@@ -409,19 +409,19 @@ public static partial class Plugins
                     Comment = "the render backend that turns each page into a png"
                 }
             ],
-            PluginType = "VerifyOpenXml",
+            PluginType = "VerifyDocumentFormatOpenXml",
             ExclusiveGroups = ["xlsx-converter", "docx-converter", "pptx-converter"],
             Initialize =
             [
                 new(
-                    "VerifyOpenXml.UseLetterPageSize = false;",
-                    "Verify.OpenXml: the paper size used when a document states none. Left null it follows the",
-                    "machine's region, so a rendered page would differ between a US and a European agent.",
+                    "VerifyDocumentFormatOpenXml.UseLetterPageSize = false;",
+                    "Verify.DocumentFormatOpenXml: the paper size used when a document states none. Left null it",
+                    "follows the machine's region, so a rendered page would differ between a US and a European agent.",
                     "False is A4, true is US Letter. It only matters once a render backend is referenced.")
                 {
                     Alternatives =
                     [
-                        "VerifyOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, \"Fonts\");"
+                        "VerifyDocumentFormatOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, \"Fonts\");"
                     ]
                 }
             ],
@@ -604,7 +604,7 @@ public static partial class Plugins
                 "Png rendering needs exactly one of `Morph.Skia` or `Morph.ImageSharp`. With neither, rendering is silently skipped; with both, the first verification throws.",
                 "The backend is found by probing for the assembly, so switching it is a package change only; no code changes.",
                 "Rendering is compiled in on net10.0 only, because Morph targets net10.0.",
-                "Rendered pages depend on the installed fonts, so set `VerifyOpenXml.FontDirectory` to a bundled font folder and generate the `.verified.png` files on one canonical machine.",
+                "Rendered pages depend on the installed fonts, so set `VerifyDocumentFormatOpenXml.FontDirectory` to a bundled font folder and generate the `.verified.png` files on one canonical machine.",
                 "Page counts differ per format: Word is one page per laid out page, PowerPoint one per slide in `p:sldIdLst` order, and Excel follows the print layout rather than the sheet.",
                 "pptx is verified the same way, by passing a stream with the extension `pptx` or a `PresentationDocument`.",
                 "`UniqueForOSPlatform()` is worth adding once rendering is on and the tests run on more than one OS."
@@ -1593,7 +1593,7 @@ public static partial class Plugins
             [
                 "Guid and date values are respected by Verify's counters, so an untranslated cell becomes `Guid_1`, `Date_1` and so on.",
                 "A Sep `SepReader` can be verified directly, through a registered file converter: `Verify(reader)`.",
-                "It hooks `csv` as a scrubber, so it also scrubs the csv per sheet that Verify.OpenXml writes for a workbook.",
+                "It hooks `csv` as a scrubber, so it also scrubs the csv per sheet that Verify.DocumentFormatOpenXml writes for a workbook.",
                 "Verify.Sep and Verify.CsvHelper both add a `csv` scrubber and define the same settings method names, so referencing both fails to compile.",
                 "`TranslateCsvColumns` on `VerifySettings` and `TranslateCsvColumn` on `SettingsTask` are the same feature under two names, and neither is in the readme.",
                 "Verify.Sep is pre 1.0 (0.2.0) and targets net8.0 only."

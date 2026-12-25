@@ -981,19 +981,19 @@
   },
   {
     Id: OpenXml,
-    DisplayName: Verify.OpenXml,
+    DisplayName: Verify.DocumentFormatOpenXml,
     Category: Documents,
     Platform: CrossPlatform,
     Packages: [
-      Verify.OpenXml,
+      Verify.DocumentFormatOpenXml,
       DocumentFormat.OpenXml,
       Morph.Skia,
       Morph.ImageSharp
     ],
-    PluginType: VerifyOpenXml,
+    PluginType: VerifyDocumentFormatOpenXml,
     DiscoveredByInitializePlugins: true,
     Initialize: [
-      VerifyOpenXml.UseLetterPageSize = false;
+      VerifyDocumentFormatOpenXml.UseLetterPageSize = false;
     ],
     Usings: [
       DocumentFormat.OpenXml.Packaging

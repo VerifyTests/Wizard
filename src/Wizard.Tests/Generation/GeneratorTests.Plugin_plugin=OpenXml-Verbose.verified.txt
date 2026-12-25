@@ -10,11 +10,11 @@ public static class ModuleInitializer
     [ModuleInitializer]
     public static void Initialize()
     {
-        // Verify.OpenXml: the paper size used when a document states none. Left null it follows the
-        // machine's region, so a rendered page would differ between a US and a European agent.
+        // Verify.DocumentFormatOpenXml: the paper size used when a document states none. Left null it
+        // follows the machine's region, so a rendered page would differ between a US and a European agent.
         // False is A4, true is US Letter. It only matters once a render backend is referenced.
-        VerifyOpenXml.UseLetterPageSize = false;
-        // VerifyOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, "Fonts");
+        VerifyDocumentFormatOpenXml.UseLetterPageSize = false;
+        // VerifyDocumentFormatOpenXml.FontDirectory = Path.Combine(AppContext.BaseDirectory, "Fonts");
 
         // Initializes every Verify.* plugin the project references and has not initialized above.
         // Explicit calls come first so their parameters apply: a plugin can only be initialized once.
@@ -28,8 +28,8 @@ public static class ModuleInitializer
 // Delete whatever is not needed.
 using DocumentFormat.OpenXml.Packaging;
 
-// Verify.OpenXml: Verifies Word, Excel and PowerPoint files: text, a csv per sheet, properties, a deterministic copy and page renders.
-// https://github.com/VerifyTests/Verify.OpenXml
+// Verify.DocumentFormatOpenXml: Verifies Word, Excel and PowerPoint files: text, a csv per sheet, properties, a deterministic copy and page renders.
+// https://github.com/VerifyTests/Verify.DocumentFormatOpenXml
 // Note: One verification writes several targets: an info txt, the text or a csv per sheet, the
 // deterministic binary, and a png per page once a backend is referenced.
 // Note: Png rendering needs exactly one of Morph.Skia or Morph.ImageSharp. With neither, rendering
@@ -37,8 +37,9 @@ using DocumentFormat.OpenXml.Packaging;
 // Note: The backend is found by probing for the assembly, so switching it is a package change
 // only; no code changes.
 // Note: Rendering is compiled in on net10.0 only, because Morph targets net10.0.
-// Note: Rendered pages depend on the installed fonts, so set VerifyOpenXml.FontDirectory to a
-// bundled font folder and generate the .verified.png files on one canonical machine.
+// Note: Rendered pages depend on the installed fonts, so set
+// VerifyDocumentFormatOpenXml.FontDirectory to a bundled font folder and generate the
+// .verified.png files on one canonical machine.
 // Note: Page counts differ per format: Word is one page per laid out page, PowerPoint one per
 // slide in p:sldIdLst order, and Excel follows the print layout rather than the sheet.
 // Note: pptx is verified the same way, by passing a stream with the extension pptx or a
@@ -97,7 +98,7 @@ public class OpenXmlTests
 
 Verify.XunitV3
 xunit.v3
-Verify.OpenXml
+Verify.DocumentFormatOpenXml
 DocumentFormat.OpenXml
 
 ==== interactions

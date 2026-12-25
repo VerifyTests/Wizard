@@ -26,8 +26,8 @@ public static class ModuleInitializer
 // Guid_1, Date_1 and so on.
 // Note: A Sep SepReader can be verified directly, through a registered file converter:
 // Verify(reader).
-// Note: It hooks csv as a scrubber, so it also scrubs the csv per sheet that Verify.OpenXml writes
-// for a workbook.
+// Note: It hooks csv as a scrubber, so it also scrubs the csv per sheet that
+// Verify.DocumentFormatOpenXml writes for a workbook.
 // Note: Verify.Sep and Verify.CsvHelper both add a csv scrubber and define the same settings
 // method names, so referencing both fails to compile.
 // Note: TranslateCsvColumns on VerifySettings and TranslateCsvColumn on SettingsTask are the same
