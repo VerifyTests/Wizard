@@ -257,24 +257,44 @@ return Verify(employee)
                 <p>
                   <strong>StopRecording</strong>
                   — Recording.Stop() returns the entries instead of adding them, so they can be filtered or combined with other values before being verified.</p>
-                <pre><code class="language-xml">&lt;PackageReference Include="Verify.EntityFramework" Version="1.1.0" /&gt;
-&lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="1.1.0" /&gt;
-&lt;PackageReference Include="System.Security.Cryptography.Xml" Version="1.1.0" /&gt;
-</code>0</pre>
+                <pre><code class="language-cs">await using var data = NewContext();
+Recording.Start();
+
+var count = await data.Companies.CountAsync();
+
+var entries = Recording.Stop();
+await Verify(
+    new
+    {
+        count,
+        entries
+    });
+</code></pre>
                 <p>
                   <strong>DescriptiveSql</strong>
                   — EF names tables c and e, and parameters @p0 and @p1. These two replace them with the table and column names, so a change in the query is visible in the diff.</p>
-                <pre><code class="language-xml">&lt;PackageReference Include="Verify.EntityFramework" Version="1.1.0" /&gt;
-&lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="1.1.0" /&gt;
-&lt;PackageReference Include="System.Security.Cryptography.Xml" Version="1.1.0" /&gt;
-</code>1</pre>
+                <pre><code class="language-cs">var builder = new DbContextOptionsBuilder&lt;SampleDbContext&gt;();
+builder.UseSqlServer("Server=(local);Database=Sample;Integrated Security=true;Encrypt=false");
+builder.EnableRecording();
+builder.UseDescriptiveTableAliases();
+builder.UseDescriptiveParameterNames();
+await using var data = new SampleDbContext(builder.Options);
+
+Recording.Start();
+await data.Companies.Where(_ =&gt; _.Name == "Title").ToListAsync();
+await Verify();
+</code></pre>
                 <p>
                   <strong>ScrubDateTimes</strong>
                   — Some queries, such as those against temporal tables, have EF inline a DateTime into the SQL. This replaces each one with a stable token.</p>
-                <pre><code class="language-xml">&lt;PackageReference Include="Verify.EntityFramework" Version="1.1.0" /&gt;
-&lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="1.1.0" /&gt;
-&lt;PackageReference Include="System.Security.Cryptography.Xml" Version="1.1.0" /&gt;
-</code>2</pre>
+                <pre><code class="language-cs">await using var data = NewContext();
+Recording.Start();
+
+await data.Companies.ToListAsync();
+
+await Verify()
+    .ScrubInlineEfDateTimes();
+</code></pre>
                 <p>Notes:</p>
                 <ul>
                   <li>
