@@ -7,6 +7,10 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
     <UseNativeHttpHandler>true</UseNativeHttpHandler>
+    <!-- index.html's placeholders are filled in by the build: a preload link for each script the runtime
+         starts with (dotnet.js, which the SDK marks, and the three BlazorBoot marks), the import map, and
+         the name blazor.webassembly.js is published under. -->
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <!-- BL0016 arrived with the .NET 11 analyzers and asks for a try/catch around every JS interop
          call. The storage helpers in wwwroot/js/interop.js already guard their own failures, and no
          caller here treats a JS failure differently from any other exception. -->
