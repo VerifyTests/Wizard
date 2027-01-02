@@ -146,9 +146,13 @@ public sealed record WizardState
     /// <summary>The current step id; see <see cref="FlowSteps"/>.</summary>
     public string Step { get; set; } = "";
 
+    /// <summary>The tab open on the output step, so a link can open on one.</summary>
+    public OutputTab Tab { get; set; }
+
     /// <summary>
     /// Drops values that cannot apply: an IDE the chosen OS does not offer, a solution name that is not
-    /// a usable project name, and a step id the flow does not have. Called after every parse and change.
+    /// a usable project name, a step id the flow does not have, and a tab anywhere but the output step.
+    /// Called after every parse and change.
     /// </summary>
     public void Normalize()
     {
@@ -182,6 +186,10 @@ public sealed record WizardState
         }
 
         Step = FlowSteps.Nearest(this, Step);
+        if (Step != FlowSteps.Output.Id)
+        {
+            Tab = OutputTab.Guide;
+        }
     }
 
     /// <summary>
@@ -216,6 +224,7 @@ public sealed record WizardState
                Exemption == other.Exemption &&
                SponsorUntil == other.SponsorUntil &&
                Step == other.Step &&
+               Tab == other.Tab &&
                SelectedPlugins.SetEquals(other.SelectedPlugins) &&
                ExistingPlugins.SetEquals(other.ExistingPlugins) &&
                Techs.SetEquals(other.Techs) &&
@@ -251,6 +260,7 @@ public sealed record WizardState
         hash.Add(Exemption);
         hash.Add(SponsorUntil);
         hash.Add(Step);
+        hash.Add(Tab);
         hash.Add(SelectedPlugins.Count);
         hash.Add(ExistingPlugins.Count);
         hash.Add(Techs.Count);

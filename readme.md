@@ -55,6 +55,9 @@ shared. Three entry points are stable:
  * `https://verifytests.github.io/Wizard/add/{PluginId}` adds one plugin, already selected. An
    plugin's readme can link here, for example https://verifytests.github.io/Wizard/add/EntityFramework.
 
+A link to the result opens on the guide. Add `tab=Files` or `tab=AI` to open on another tab, for example
+`https://verifytests.github.io/Wizard/new?step=output&tab=AI&os=Windows&ide=Rider&cli=Cli&tf=NUnit&ci=None`.
+
 The browser remembers the tech stack, the plugins already in use and the sponsor answers between
 visits. The home page has a button that forgets them.
 

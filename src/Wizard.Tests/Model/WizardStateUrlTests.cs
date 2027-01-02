@@ -44,6 +44,10 @@ public class WizardStateUrlTests
         {
             InlineSnapshots = true
         };
+        yield return () => GeneratorTests.State() with
+        {
+            Tab = OutputTab.AI
+        };
         yield return () => GeneratorTests.Addition(Flow.Add, ["SqlServer"], ["EntityFramework"]);
         yield return () =>
         {
@@ -51,6 +55,19 @@ public class WizardStateUrlTests
             state.Techs = new HashSet<string>(["http", "aspnetcore"], StringComparer.Ordinal);
             return state;
         };
+    }
+
+    /// <summary>Only the output step has tabs, and the guide is the one a link opens on unless it says otherwise.</summary>
+    [Test]
+    [Arguments("step=output&tab=Files", OutputTab.Files, "new?step=output&tab=Files")]
+    [Arguments("step=output&tab=Guide", OutputTab.Guide, "new?step=output")]
+    [Arguments("step=output&tab=Nope", OutputTab.Guide, "new?step=output")]
+    [Arguments("step=os&tab=AI", OutputTab.Guide, "new?step=os")]
+    public async Task TabAppliesOnlyToTheOutput(string query, OutputTab tab, string url)
+    {
+        var state = WizardStateUrl.Parse(Flow.New, query);
+        await Assert.That(state.Tab).IsEqualTo(tab);
+        await Assert.That(WizardStateUrl.ToRelativeUrl(state)).IsEqualTo(url);
     }
 
     /// <summary>The add flows start from nothing (plan 7.2).</summary>

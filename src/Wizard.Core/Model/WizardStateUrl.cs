@@ -6,6 +6,7 @@
 public static class WizardStateUrl
 {
     public const string StepKey = "step";
+    public const string TabKey = "tab";
     public const string OsKey = "os";
     public const string IdeKey = "ide";
     public const string CliKey = "cli";
@@ -70,6 +71,11 @@ public static class WizardStateUrl
         }
 
         Add(StepKey, state.Step);
+        if (state.Tab != OutputTab.Guide)
+        {
+            Add(TabKey, state.Tab.ToString());
+        }
+
         Add(OsKey, string.Join(',', Enum.GetValues<Os>().Where(state.OperatingSystems.Contains)));
         Add(IdeKey, state.Ide?.ToString());
         Add(CliKey, state.Cli?.ToString());
@@ -153,6 +159,7 @@ public static class WizardStateUrl
         {
             Flow = flow,
             Step = Get(StepKey) ?? "",
+            Tab = ParseEnum<OutputTab>(Get(TabKey)) ?? OutputTab.Guide,
             OperatingSystems = new HashSet<Os>(SplitList(Get(OsKey)).Select(ParseEnum<Os>).OfType<Os>()),
             Ide = ParseEnum<Ide>(Get(IdeKey)),
             Cli = ParseEnum<CliPreference>(Get(CliKey)),

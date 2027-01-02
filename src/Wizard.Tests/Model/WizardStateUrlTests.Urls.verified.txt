@@ -9,6 +9,7 @@
   https://verifytests.github.io/Wizard/new?step=output&os=Windows&ide=Rider&cli=Cli&tf=XunitV3&ci=GitHubActions&ext=EntityFramework,SqlServer&sponsor=Exempt&exempt=OpenSource&until=2027-09,
   https://verifytests.github.io/Wizard/new?step=output&os=Windows&ide=Rider&cli=Cli&tf=XunitV3&ci=GitHubActions&ext=AngleSharp,EntityFramework&min=AngleSharp&opt=ef-sql-format:false&sponsor=Exempt&exempt=OpenSource&until=2027-09,
   https://verifytests.github.io/Wizard/new?step=output&os=Windows&ide=Rider&cli=Cli&tf=XunitV3&ci=GitHubActions&inline=true&sponsor=Exempt&exempt=OpenSource&until=2027-09,
+  https://verifytests.github.io/Wizard/new?step=output&tab=AI&os=Windows&ide=Rider&cli=Cli&tf=XunitV3&ci=GitHubActions&sponsor=Exempt&exempt=OpenSource&until=2027-09,
   https://verifytests.github.io/Wizard/add?step=output&tf=XunitV3&have=SqlServer&ext=EntityFramework,
   https://verifytests.github.io/Wizard/add/by-tech?step=output&tf=XunitV3&tech=aspnetcore,http&have=AngleSharp&ext=Http
 ]

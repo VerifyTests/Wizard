@@ -364,6 +364,39 @@ public class NewTests : WebTestContext
         return Verify(page.Find("section.step-body .output-actions").OuterHtml, "html");
     }
 
+    /// <summary>A link can open on a tab, wherever in the query it is named.</summary>
+    [Test]
+    public async Task OutputOpensOnTheTabInTheUrl()
+    {
+        var page = Open("new?step=output&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None&tab=AI");
+        await Assert.That(page.Find("[role=tab][aria-selected=true]").Id).IsEqualTo("tab-AI");
+        await Assert.That(CurrentUrl).IsEqualTo("new?step=output&tab=AI&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+
+        // what is generated is the same whichever tab is open, including the link back to the wizard
+        var instructions = page.Find("pre.ai-markdown").TextContent;
+        await Assert.That(instructions).Contains("/new?step=output&os=Windows");
+        await Assert.That(instructions).DoesNotContain("tab=");
+    }
+
+    [Test]
+    public async Task ChoosingATabIsWrittenToTheUrl()
+    {
+        var page = Open("new?step=output&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+        await page.Find("#tab-Files").ClickAsync(new());
+        await Assert.That(CurrentUrl).IsEqualTo("new?step=output&tab=Files&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+
+        await page.Find("#tab-Guide").ClickAsync(new());
+        await Assert.That(CurrentUrl).IsEqualTo("new?step=output&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+    }
+
+    [Test]
+    public async Task LeavingTheOutputDropsTheTab()
+    {
+        var page = Open("new?step=output&tab=AI&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+        await page.Find("button.back").ClickAsync(new());
+        await Assert.That(CurrentUrl).IsEqualTo("new?step=sponsor&os=Windows&ide=Rider&cli=Gui&tf=XunitV3&ci=None");
+    }
+
     [Test]
     public async Task RenamingTheSolutionRenamesTheFiles()
     {

@@ -77,7 +77,7 @@ public partial class FlowPage : IDisposable
         var remembered = await Storage.ReadAsync();
         restored = BrowserMemory.Seed(State, query, remembered);
         written = remembered;
-        State.Step = FlowSteps.Reachable(State, today).Id;
+        MoveTo(State.Step);
 
         // A url that landed past an incomplete step, held values the state dropped, or left out
         // something the browser remembered, is corrected in place, so the link on screen is complete.
@@ -100,7 +100,7 @@ public partial class FlowPage : IDisposable
         }
 
         State = WizardStateUrl.Parse(Flow, new Uri(Navigation.Uri).Query);
-        State.Step = FlowSteps.Reachable(State, today).Id;
+        MoveTo(State.Step);
         lastUrl = WizardStateUrl.ToRelativeUrl(State);
         StateHasChanged();
     }
@@ -166,12 +166,21 @@ public partial class FlowPage : IDisposable
 
     void GoTo(string stepId)
     {
-        State.Step = stepId;
-        State.Step = FlowSteps.Reachable(State, today).Id;
+        MoveTo(stepId);
         Navigate(WizardStateUrl.ToRelativeUrl(State), replace: false);
         scrollToTop = true;
     }
 
+    /// <summary>
+    /// Lands on the step asked for, or on the first incomplete one before it. Normalized afterwards,
+    /// because the output step's tab is dropped anywhere else.
+    /// </summary>
+    void MoveTo(string stepId)
+    {
+        State.Step = stepId;
+        State.Step = FlowSteps.Reachable(State, today).Id;
+        State.Normalize();
+    }
 
     /// <summary>Moves on with nothing chosen on the step. Clearing the techs also takes back the plugins they suggested.</summary>
     async Task Skip(string nextId)

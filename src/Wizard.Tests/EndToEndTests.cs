@@ -62,6 +62,22 @@ public class EndToEndTests
         await Assert.That(string.Join(" | ", values)).IsEqualTo("MacOS | JetBrains Rider | Prefer CLI | Expecto | No build server | None | None | Defaults | Private arrangement");
     }
 
+    /// <summary>A link can open on a tab of the output, and choosing another one changes the link.</summary>
+    [Test]
+    public async Task SharedLinkOpensOnATab()
+    {
+        const string answers = "os=MacOS&ide=Rider&cli=Cli&tf=NUnit&ci=None&sponsor=Ignore";
+        var page = await ScreenSnapshotTests.Open($"/new?step=output&{answers}&tab=AI", "pre.ai-markdown");
+        await Assert.That(await page.GetAttributeAsync("#tab-AI", "aria-selected")).IsEqualTo("true");
+
+        // the tabs are part way down the page, and writing the url must not scroll back to the top
+        await page.EvaluateAsync("() => scrollTo(0, 200)");
+        await page.ClickAsync("#tab-Files");
+        await page.WaitForSelectorAsync(".file-browser");
+        await Assert.That(page.Url).EndsWith($"/new?step=output&tab=Files&{answers}");
+        await Assert.That(await page.EvaluateAsync<int>("() => Math.round(scrollY)")).IsEqualTo(200);
+    }
+
     /// <summary>
     /// Selecting two plugins that register the same thing blocks the step, and the notice says which
     /// ones (plan 11.1). Deselecting one unblocks it.

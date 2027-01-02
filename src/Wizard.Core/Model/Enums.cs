@@ -69,6 +69,15 @@ public enum Depth
     Minimal
 }
 
+/// <summary>The view of the output step that is on screen. It changes nothing that is generated.</summary>
+public enum OutputTab
+{
+    /// <summary>The default, and so never in a url.</summary>
+    Guide,
+    Files,
+    AI
+}
+
 public enum Exemption
 {
     OpenSource,

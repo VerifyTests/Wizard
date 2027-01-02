@@ -39,19 +39,19 @@ else
         <button type="button"
                 role="tab"
                 id="tab-@tab"
-                class="tab @(tab == selectedTab ? "selected" : "")"
-                aria-selected="@(tab == selectedTab ? "true" : "false")"
-                @onclick="() => selectedTab = tab">@tab</button>
+                class="tab @(tab == State.Tab ? "selected" : "")"
+                aria-selected="@(tab == State.Tab ? "true" : "false")"
+                @onclick="() => SelectTab(tab)">@tab</button>
     }
 </div>
 
-<div class="tab-panel" role="tabpanel" aria-labelledby="tab-@selectedTab">
-    @switch (selectedTab)
+<div class="tab-panel" role="tabpanel" aria-labelledby="tab-@State.Tab">
+    @switch (State.Tab)
     {
-        case "Guide":
+        case OutputTab.Guide:
             <MarkdownView Markdown="@output.Guide" />
             break;
-        case "Files":
+        case OutputTab.Files:
             <div class="file-browser">
                 <div>
                     <p class="file-root">@(output.Plan.ZipRoot)/</p>
@@ -80,9 +80,8 @@ else
     [Parameter, EditorRequired] public Date Today { get; set; }
     [Parameter] public EventCallback Changed { get; set; }
 
-    static readonly string[] tabs = ["Guide", "Files", "AI"];
+    static readonly OutputTab[] tabs = Enum.GetValues<OutputTab>();
 
-    string selectedTab = "Guide";
     string? selectedPath;
     string? copied;
     Output output = null!;
@@ -93,13 +92,15 @@ else
 
     protected override void OnParametersSet()
     {
-        // generation is pure, so it only reruns when the state changed
-        if (generatedFor == State)
+        // Generation is pure, so it only reruns when the state changed. The tab is left out: it only
+        // picks what is on screen, and the link back in the generated files should not depend on it.
+        var wanted = State with {Tab = OutputTab.Guide};
+        if (generatedFor == wanted)
         {
             return;
         }
 
-        generatedFor = State with { };
+        generatedFor = wanted;
         Generate(PackageVersions.Baked);
         copied = null;
         _ = CheckVersions(generatedFor);
@@ -191,6 +192,14 @@ else
     {
         var zip = ZipBuilder.Build(output.Plan.ZipRoot, output.Files);
         return Download.DownloadAsync($"{output.Plan.ZipRoot}.zip", "application/zip", zip).AsTask();
+    }
+
+    Task SelectTab(OutputTab tab)
+    {
+        State.Tab = tab;
+        // the link to this page is now a different one
+        copied = null;
+        return Changed.InvokeAsync();
     }
 
     Task NameChanged(ChangeEventArgs args)
